@@ -291,7 +291,7 @@ public class WebViewPhoneFragment extends CarFragment implements BookmarksClickC
                     WebView webView = (WebView) v;
                     switch (keyCode) {
                         case KeyEvent.KEYCODE_BACK:
-                            if (webView.canGoBack()) {
+                            if (!isBookmarksScreenVisible() && webView.canGoBack()) {
                                 webView.goBack();
                                 return true;
                             }
@@ -423,6 +423,14 @@ public class WebViewPhoneFragment extends CarFragment implements BookmarksClickC
     @Override
     public void onBookmarkFragmentClose() {
         hideBookmarksScreen();
+    }
+
+    public boolean isBookmarksScreenVisible() {
+        if (!isAdded()) {
+            return false;
+        }
+        Fragment bookmarks = getChildFragmentManager().findFragmentByTag(BOOKMARKS_FRAGMENT_TAG);
+        return bookmarks != null && bookmarks.getView() != null && bookmarks.getView().isShown();
     }
 
     private void hideBookmarksScreen() {

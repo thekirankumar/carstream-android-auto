@@ -6,6 +6,7 @@ import android.view.KeyEvent;
 
 import com.thekirankumar.youtubeauto.R;
 import com.thekirankumar.youtubeauto.fragments.WebViewCarFragment;
+import com.thekirankumar.youtubeauto.fragments.WebViewPhoneFragment;
 import com.thekirankumar.youtubeauto.exoplayer.ExoPlayerFragment;
 
 
@@ -21,6 +22,16 @@ public class MainPhoneActivity extends AppCompatActivity implements ExoPlayerFra
     @Override
     protected void onResume() {
         super.onResume();
+    }
+
+    @Override
+    public void onBackPressed() {
+        WebViewPhoneFragment fragment = (WebViewPhoneFragment) getSupportFragmentManager().findFragmentById(R.id.demo);
+        if (fragment != null && fragment.isBookmarksScreenVisible()) {
+            fragment.onBookmarkFragmentClose();
+            return;
+        }
+        super.onBackPressed();
     }
 
     @Override
